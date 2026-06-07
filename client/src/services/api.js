@@ -22,17 +22,19 @@ export const authAPI = {
   login: (data) => api.post('/auth/login', data),
 };
 
-export const tripAPI = {
-  createTrip: (data) => api.post('/trips', data),
-  getAllTrips: () => api.get('/trips'),
-  getTripById: (id) => api.get(`/trips/${id}`),
-  addMember: (tripId, userId) => api.post(`/trips/${tripId}/members`, { userId }),
+export const roomAPI = {
+  createRoom: (data) => api.post('/rooms/create', data),
+  joinRoom: (roomId) => api.post('/rooms/join', { roomId }),
+  getRoomById: (roomId) => api.get(`/rooms/${roomId}`),
+  getAllRooms: () => api.get('/rooms'),
+  leaveRoom: (roomId) => api.post(`/rooms/${roomId}/leave`),
 };
 
 export const expenseAPI = {
   createExpense: (data) => api.post('/expenses', data),
-  getExpenses: (tripId) => api.get(`/expenses/trip/${tripId}`),
-  getSettlements: (tripId) => api.get(`/expenses/trip/${tripId}/settlements`),
+  getExpenses: (roomId) => api.get(`/expenses/room/${roomId}`),
+  getSettlements: (roomId) => api.get(`/expenses/room/${roomId}/settlements`),
+  deleteExpense: (expenseId) => api.delete(`/expenses/${expenseId}`),
 };
 
 export default api;

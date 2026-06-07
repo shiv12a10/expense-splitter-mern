@@ -3,7 +3,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import connectDB from './config/db.js';
 import authRoutes from './routes/auth.js';
-import tripRoutes from './routes/trips.js';
+import roomRoutes from './routes/rooms.js';
 import expenseRoutes from './routes/expenses.js';
 
 dotenv.config();
@@ -21,7 +21,7 @@ connectDB();
 
 // Routes
 app.use('/api/auth', authRoutes);
-app.use('/api/trips', tripRoutes);
+app.use('/api/rooms', roomRoutes);
 app.use('/api/expenses', expenseRoutes);
 
 // Health check

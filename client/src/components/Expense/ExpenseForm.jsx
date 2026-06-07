@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { expenseAPI } from '../../services/api';
 
-export default function ExpenseForm({ tripId, members }) {
+export default function ExpenseForm({ roomId, members, onExpenseAdded }) {
   const [formData, setFormData] = useState({
     description: '',
     amount: '',
@@ -44,17 +44,19 @@ export default function ExpenseForm({ tripId, members }) {
 
       setLoading(true);
       await expenseAPI.createExpense({
-        trip: tripId,
+        roomId,
         ...formData,
         amount: parseFloat(formData.amount)
       });
+      
       setFormData({
         description: '',
         amount: '',
         category: 'Food',
         splitAmong: members.map(m => m._id)
       });
-      window.location.reload();
+      
+      if (onExpenseAdded) onExpenseAdded();
     } catch (error) {
       setError(error.response?.data?.message || 'Error creating expense');
     } finally {
@@ -110,7 +112,7 @@ export default function ExpenseForm({ tripId, members }) {
                   onChange={() => handleMemberToggle(member._id)}
                   className="mr-3 w-4 h-4 accent-blue-600"
                 />
-                <span className="text-gray-700">{member.name}</span>
+                <span className="text-gray-700 font-semibold">{member.name}</span>
               </label>
             ))}
           </div>
